@@ -10,7 +10,7 @@
 
 body {
   margin: 0;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: 'Segoe UI', system-ui, sans-serif;
   background: #faf9f1;
   color: #1c1917;
 }
@@ -18,7 +18,7 @@ body {
 h1,
 h2,
 h3 {
- font-family: Georgia, serif;
+  font-family: Georgia, serif;
   color: #490303;
   margin: 4px 4px 12px 0;
 }
@@ -29,7 +29,7 @@ h3 {
 }
 
 h1 {
-  font-family: "Mystery Quest", system-ui;
+  font-family: 'Mystery Quest', system-ui;
   letter-spacing: 2px;
   font-size: 2.5rem;
   margin: 0;
@@ -52,7 +52,7 @@ a {
 }
 
 p {
-  margin-block : 8px;
+  margin-block: 8px;
 }
 
 /***********************************/
@@ -115,7 +115,7 @@ label textarea {
 /* Visual Loading spinner */
 
 .loading-message::before {
-  content: "";
+  content: '';
   width: 16px;
   height: 16px;
   border: 2px solid #dcfce7;
@@ -142,7 +142,7 @@ label textarea {
   .filter-container {
     grid-template-columns: repeat(3, 1fr);
   }
-  
+
   .filter-container select {
     width: 100%;
     max-width: 100%;
@@ -164,7 +164,7 @@ button {
 }
 
 button.create-task-btn {
-  border-color:#0b0d7e;
+  border-color: #0b0d7e;
   color: #040679;
   border-radius: 8px;
 }
@@ -199,7 +199,7 @@ button.task-form-btn {
 }
 
 li.task {
-    margin-bottom: 4px;
+  margin-bottom: 4px;
 }
 
 .task,

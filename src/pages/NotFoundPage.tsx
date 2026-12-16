@@ -7,7 +7,7 @@ const NotFoundPage = () => {
       <p>It seems you've reached a page that doesn't exist.</p>
       <Link to="/">Go back to the home page</Link>
     </div>
-  )
-}
+  );
+};
 
 export default NotFoundPage;

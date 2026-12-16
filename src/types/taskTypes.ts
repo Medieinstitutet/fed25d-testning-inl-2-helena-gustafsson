@@ -14,4 +14,4 @@ export type Task = {
   updatedAt: string;
 };
 
-export type TaskFormData = Omit<Task, "id" | "createdAt" | "updatedAt">;
+export type TaskFormData = Omit<Task, 'id' | 'createdAt' | 'updatedAt'>;

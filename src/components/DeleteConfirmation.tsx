@@ -5,33 +5,23 @@ type DeleteConfirmationProps = {
   onCancel: () => void;
 };
 
-function DeleteConfirmation({
-  isOpen,
-  message,
-  onConfirm,
-  onCancel,
-}: DeleteConfirmationProps) {
+function DeleteConfirmation({ isOpen, message, onConfirm, onCancel }: DeleteConfirmationProps) {
   if (!isOpen) {
     return null;
   }
 
   return (
-  <div className="delete-confirmation">
-    <p>{message}</p>
+    <div className="delete-confirmation">
+      <p>{message}</p>
 
-    <div className="action-buttons">
-      <button
-        className="delete-button"
-        onClick={onConfirm}
-      >
-        Delete
-      </button>
+      <div className="action-buttons">
+        <button className="delete-button" onClick={onConfirm}>
+          Delete
+        </button>
 
-      <button onClick={onCancel}>
-        Cancel
-      </button>
+        <button onClick={onCancel}>Cancel</button>
+      </div>
     </div>
-  </div>
   );
 }
 

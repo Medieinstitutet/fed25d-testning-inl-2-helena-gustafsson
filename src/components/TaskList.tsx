@@ -1,8 +1,7 @@
-import TaskItem from "./TaskItem";
-import { useTasks } from "../hooks/useTasksHooks";
-import useSaveTasks from "../hooks/saveTaskHooks";
-import { useState } from "react";
-
+import TaskItem from './TaskItem';
+import { useTasks } from '../hooks/useTasksHooks';
+import useSaveTasks from '../hooks/saveTaskHooks';
+import { useState } from 'react';
 
 type TaskListProps = {
   category: string;
@@ -33,23 +32,27 @@ const TaskList = ({ category, status, priority }: TaskListProps) => {
     return false;
   };
 
-    return (
-        <section>
-            <h3>TaskList</h3>
+  return (
+    <section>
+      <h3>TaskList</h3>
 
-            {isLoading && <p className="loading-message">Loading tasks...</p>}
-            {error && <p className="form-error">Could not load tasks: {error}. Please check your internet connection or try again later.</p>}
-            {showSaveError && saveError && (<p className="form-error">Something went wrong: {saveError}</p>)}
+      {isLoading && <p className="loading-message">Loading tasks...</p>}
+      {error && (
+        <p className="form-error">
+          Could not load tasks: {error}. Please check your internet connection or try again later.
+        </p>
+      )}
+      {showSaveError && saveError && (
+        <p className="form-error">Something went wrong: {saveError}</p>
+      )}
 
-            <ul className="tasks">
-            {!isLoading && !error &&
-                tasks.map(task => (
-                <TaskItem key={task.id} task={task} deleteTask={deleteTask} />
-                ))
-            }
-            </ul>
-        </section>
-    );
-}
+      <ul className="tasks">
+        {!isLoading &&
+          !error &&
+          tasks.map((task) => <TaskItem key={task.id} task={task} deleteTask={deleteTask} />)}
+      </ul>
+    </section>
+  );
+};
 
 export default TaskList;
