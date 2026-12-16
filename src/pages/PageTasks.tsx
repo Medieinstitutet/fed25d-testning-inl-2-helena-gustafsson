@@ -14,7 +14,7 @@ function TasksPage() {
       <h2>Tasks</h2>
 
       <Link to="/tasks/new">
-        <button className="create-task-btn">Create Task</button>
+        <button className="create-task-btn" data-cy="create-task-btn">Create Task</button>
       </Link>
       <div className="filter-container">
         <SelectDropdown

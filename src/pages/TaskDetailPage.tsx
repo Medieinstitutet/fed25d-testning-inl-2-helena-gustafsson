@@ -50,7 +50,7 @@ const TaskDetailPage = () => {
       {deleteError && <p className="form-error">{deleteError}</p>}
       {deleteMessage && <p className="success-message">{deleteMessage}</p>}
 
-      <h2 className="task-title">{task.title}</h2>
+      <h2 className="task-title" data-cy="task-detail-title">{task.title}</h2>
 
       <p className="task-category">
         <strong>Category:</strong> {capitalize(task.category || '')}

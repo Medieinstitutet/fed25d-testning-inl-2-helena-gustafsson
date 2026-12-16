@@ -91,6 +91,7 @@ const TaskForm = ({ addTask, initialData }: TaskFormProps) => {
             setErrors((prev) => ({ ...prev, title: undefined }));
           }}
           id="addtask-taskform"
+          data-cy="task-title-input"
           name="task"
           placeholder="Enter a task"
         />
@@ -145,6 +146,7 @@ const TaskForm = ({ addTask, initialData }: TaskFormProps) => {
         Notes:
         <textarea
           id="notes"
+          data-cy="task-notes-input"
           value={notes}
           onChange={(e) => {
             setNotes(e.target.value);
@@ -156,7 +158,7 @@ const TaskForm = ({ addTask, initialData }: TaskFormProps) => {
       </label>
 
       <div className="action-buttons">
-        <button className="task-form-btn" type="submit">
+        <button className="task-form-btn" type="submit" data-cy="task-submit">
           {initialData?.id ? 'Save Changes' : 'Add Task'}
         </button>
         <button type="button" onClick={() => navigate(-1)} className="back-button">

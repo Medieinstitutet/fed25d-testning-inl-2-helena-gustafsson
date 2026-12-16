@@ -19,7 +19,12 @@ const SelectDropdown = ({
     <label htmlFor={htmlId}>
       {' '}
       {label}
-      <select id={htmlId} value={selectedValue} onChange={(e) => onChange(e.target.value)}>
+      <select
+        id={htmlId}
+        data-cy={htmlId}
+        value={selectedValue}
+        onChange={(e) => onChange(e.target.value)}
+      >
         <option value="">{defaultOptions}</option>
         {options.map((option) => (
           <option key={option} value={option}>
