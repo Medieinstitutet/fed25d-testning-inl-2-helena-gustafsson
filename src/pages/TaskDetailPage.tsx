@@ -81,7 +81,11 @@ const TaskDetailPage = () => {
             </button>
           </Link>
 
-          <button onClick={() => setShowDeleteConfirmation(true)} className="delete-button">
+          <button
+            onClick={() => setShowDeleteConfirmation(true)}
+            className="delete-button"
+            data-cy="delete-task-btn"
+          >
             Delete
           </button>
 
@@ -100,7 +104,11 @@ const TaskDetailPage = () => {
 
           {deleteError && <p className="form-error">{deleteError}</p>}
 
-          {deleteMessage && <p className="success-message">{deleteMessage}</p>}
+          {deleteMessage && (
+            <p className="success-message" data-cy="delete-success-message">
+              {deleteMessage}
+            </p>
+          )}
         </div>
       )}
     </article>

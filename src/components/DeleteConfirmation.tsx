@@ -15,7 +15,7 @@ function DeleteConfirmation({ isOpen, message, onConfirm, onCancel }: DeleteConf
       <p>{message}</p>
 
       <div className="action-buttons">
-        <button className="delete-button" onClick={onConfirm}>
+        <button className="delete-button" onClick={onConfirm} data-cy="delete-confirm-btn">
           Delete
         </button>
 
