@@ -53,6 +53,12 @@ const TaskForm = ({ addTask, initialData }: TaskFormProps) => {
     e.preventDefault();
 
     const validationErrors: FormErrors = {};
+
+    //******************************************************************/
+    // COMMENT OUT TO COMPLETE BUG TEST
+    // ROW 62: if (!title.trim())......
+    //******************************************************************/
+
     if (!title.trim()) validationErrors.title = 'Title is required.';
     if (!category) validationErrors.category = 'Please choose a category.';
     if (!status) validationErrors.status = 'Please choose a status.';
