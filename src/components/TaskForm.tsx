@@ -95,7 +95,11 @@ const TaskForm = ({ addTask, initialData }: TaskFormProps) => {
           name="task"
           placeholder="Enter a task"
         />
-        {errors.title && <p className="field-error">{errors.title}</p>}
+        {errors.title && (
+          <p className="field-error" data-cy="title-error">
+            {errors.title}
+          </p>
+        )}
       </label>
 
       <SelectDropdown
@@ -109,7 +113,11 @@ const TaskForm = ({ addTask, initialData }: TaskFormProps) => {
         defaultOptions="Choose a category"
         htmlId="categories"
       />
-      {errors.category && <p className="field-error">{errors.category}</p>}
+      {errors.category && (
+        <p className="field-error" data-cy="category-error">
+          {errors.category}
+        </p>
+      )}
 
       <SelectDropdown
         label="Status:"
@@ -123,7 +131,11 @@ const TaskForm = ({ addTask, initialData }: TaskFormProps) => {
         defaultOptions="Choose a status"
         htmlId="status"
       />
-      {errors.status && <p className="field-error">{errors.status}</p>}
+      {errors.status && (
+        <p className="field-error" data-cy="status-error">
+          {errors.status}
+        </p>
+      )}
 
       <SelectDropdown
         label="Priority:"
@@ -136,7 +148,11 @@ const TaskForm = ({ addTask, initialData }: TaskFormProps) => {
         defaultOptions="Choose a priority"
         htmlId="priority"
       />
-      {errors.priority && <p className="field-error">{errors.priority}</p>}
+      {errors.priority && (
+        <p className="field-error" data-cy="priority-error">
+          {errors.priority}
+        </p>
+      )}
 
       <label htmlFor="date">
         Due Date (optional):
@@ -154,7 +170,11 @@ const TaskForm = ({ addTask, initialData }: TaskFormProps) => {
           }}
           placeholder="Describe your task here..."
         />
-        {errors.notes && <p className="field-error">{errors.notes}</p>}
+        {errors.notes && (
+          <p className="field-error" data-cy="notes-error">
+            {errors.notes}
+          </p>
+        )}
       </label>
 
       <div className="action-buttons">
