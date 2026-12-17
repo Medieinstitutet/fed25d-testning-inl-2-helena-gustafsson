@@ -35,3 +35,27 @@
 //     }
 //   }
 // }
+
+const API_URL = 'https://shelf-api-mu.vercel.app/api/helena/items';
+
+type ApiTask = { id: string; title: string };
+
+declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
+  namespace Cypress {
+    interface Chainable {
+      deleteE2ETasks(): Chainable<void>;
+    }
+  }
+}
+
+// Removes all tasks whose title starts with [E2E], directly via the API
+Cypress.Commands.add('deleteE2ETasks', () => {
+  cy.request<ApiTask[]>('GET', API_URL).then(({ body }) => {
+    body
+      .filter((task) => task.title.startsWith('[E2E]'))
+      .forEach((task) => cy.request('DELETE', `${API_URL}/${task.id}`));
+  });
+});
+
+export {};

@@ -1,4 +1,8 @@
 describe('Create task', () => {
+  beforeEach(() => {
+    cy.deleteE2ETasks();
+  });
+
   it('creates a task and shows it on the detail page', () => {
     const title = '[E2E] Inhandla julklappar';
 
