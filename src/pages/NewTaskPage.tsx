@@ -31,7 +31,11 @@ const NewTaskPage = () => {
 
       {error && <p className="form-error">{error}</p>}
 
-      {message && <p className="success-message" data-cy="success-message">{message}</p>}
+      {message && (
+        <p className="success-message" data-cy="success-message">
+          {message}
+        </p>
+      )}
 
       <TaskForm addTask={handleAddTask} />
     </section>
