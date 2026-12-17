@@ -52,7 +52,11 @@ const EditTaskPage = () => {
       <h2>Edit Task</h2>
 
       {saveError && <p className="form-error">{saveError}</p>}
-      {saveMessage && <p className="success-message">{saveMessage}</p>}
+      {saveMessage && (
+        <p className="success-message" data-cy="success-message">
+          {saveMessage}
+        </p>
+      )}
 
       <TaskForm addTask={handleEditSubmit} initialData={task} />
     </section>

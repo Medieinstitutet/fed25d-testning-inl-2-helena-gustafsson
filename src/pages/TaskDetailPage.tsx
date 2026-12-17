@@ -76,7 +76,9 @@ const TaskDetailPage = () => {
       {!showDeleteConfirmation ? (
         <section className="action-buttons">
           <Link to={`/tasks/${task.id}/edit`}>
-            <button className="edit-button">Edit</button>
+            <button className="edit-button" data-cy="edit-task-btn">
+              Edit
+            </button>
           </Link>
 
           <button onClick={() => setShowDeleteConfirmation(true)} className="delete-button">

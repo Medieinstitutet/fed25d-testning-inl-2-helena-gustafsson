@@ -45,6 +45,7 @@ declare global {
   namespace Cypress {
     interface Chainable {
       deleteE2ETasks(): Chainable<void>;
+      createE2ETask(title: string): Chainable<ApiTask>;
     }
   }
 }
@@ -56,6 +57,18 @@ Cypress.Commands.add('deleteE2ETasks', () => {
       .filter((task) => task.title.startsWith('[E2E]'))
       .forEach((task) => cy.request('DELETE', `${API_URL}/${task.id}`));
   });
+});
+
+// Creates a ready-made [E2E] task directly via the API and returns it (with its id)
+Cypress.Commands.add('createE2ETask', (title: string) => {
+  const task = {
+    title,
+    category: 'Family',
+    status: 'In Progress',
+    rating: 3,
+    notes: 'Created by Cypress',
+  };
+  return cy.request<ApiTask>('POST', API_URL, task).then(({ body }) => body);
 });
 
 export {};
