@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Task } from '../types/taskTypes';
-import { PRIORITIES } from '../data/taskOptions';
+import { filterTasks } from '../utils/filterTasks';
 
 // ==========================================
 // HOOK 1: Fetch all tasks (useTasks)
@@ -23,21 +23,7 @@ export const useTasks = (category: string, status: string, priority: string) => 
         const data = await response.json();
 
         if (Array.isArray(data)) {
-          const filteredTasks = data.filter((task: Task) => {
-            const matchesCategoryFilter =
-              !category || category === 'All categories' || task.category === category;
-            const matchesStatusFilter =
-              !status || status === 'All statuses' || task.status === status;
-
-            const selectedPriorityNumber = PRIORITIES[priority as keyof typeof PRIORITIES] || 0;
-
-            const matchesPriorityFilter =
-              !priority || priority === 'All priorities' || task.rating === selectedPriorityNumber;
-
-            return matchesCategoryFilter && matchesStatusFilter && matchesPriorityFilter;
-          });
-
-          setTasks(filteredTasks);
+          setTasks(filterTasks(data, category, status, priority));
         }
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Unknown error');
