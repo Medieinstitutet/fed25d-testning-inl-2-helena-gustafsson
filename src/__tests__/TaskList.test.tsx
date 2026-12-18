@@ -31,7 +31,7 @@ describe('TaskList', () => {
 
   test('shows a list of tasks after loading', async () => {
     // 2. Mock the fetch function
-    vi.spyOn(global, 'fetch').mockImplementation(() =>
+    vi.spyOn(globalThis, 'fetch').mockImplementation(() =>
       Promise.resolve({
         ok: true,
         json: () => Promise.resolve(mockTasks),
