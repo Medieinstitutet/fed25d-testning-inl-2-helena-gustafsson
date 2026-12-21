@@ -36,9 +36,13 @@ const TaskList = ({ category, status, priority }: TaskListProps) => {
     <section>
       <h3>TaskList</h3>
 
-      {isLoading && <p className="loading-message">Loading tasks...</p>}
+      {isLoading && (
+        <p className="loading-message" data-cy="loading-message">
+          Loading tasks...
+        </p>
+      )}
       {error && (
-        <p className="form-error">
+        <p className="form-error" data-cy="tasks-error">
           Could not load tasks: {error}. Please check your internet connection or try again later.
         </p>
       )}
@@ -46,7 +50,15 @@ const TaskList = ({ category, status, priority }: TaskListProps) => {
         <p className="form-error">Something went wrong: {saveError}</p>
       )}
 
-      <ul className="tasks">
+      {!isLoading && !error && tasks.length === 0 && (
+        <p className="empty-message" data-cy="empty-message">
+          {category || status || priority
+            ? 'No tasks match the selected filters.'
+            : 'No tasks found.'}
+        </p>
+      )}
+
+      <ul className="tasks" data-cy="task-list">
         {!isLoading &&
           !error &&
           tasks.map((task) => <TaskItem key={task.id} task={task} deleteTask={deleteTask} />)}
