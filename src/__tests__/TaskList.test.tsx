@@ -55,4 +55,23 @@ describe('TaskList', () => {
       expect(screen.getByText('Köpa kattmat')).toBeInTheDocument();
     });
   });
+
+  test('shows an error message when the server responds with 500', async () => {
+    // Stub fetch with a server error
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: false,
+      status: 500,
+      json: () => Promise.resolve({ message: 'Internal Server Error' }),
+    } as Response);
+
+    render(
+      <MemoryRouter>
+        <TaskList category="" status="" priority="" />
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText(/Could not load tasks/i)).toBeInTheDocument();
+    });
+  });
 });

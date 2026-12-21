@@ -22,6 +22,11 @@ export const useTasks = (category: string, status: string, priority: string) => 
         const response = await fetch(url);
         const data = await response.json();
 
+        if (!response.ok) {
+          setError(data.message || 'Could not fetch the tasks');
+          return;
+        }
+
         if (Array.isArray(data)) {
           setTasks(filterTasks(data, category, status, priority));
         }
