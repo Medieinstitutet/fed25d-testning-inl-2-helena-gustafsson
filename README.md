@@ -2,6 +2,12 @@
 
 <img width="1636" height="931" alt="Save-my-life-overview" src="https://github.com/user-attachments/assets/7d740e07-7461-49d0-9091-83e430bfaecc" />
 
+## Testning (FED25D)
+
+Det här projektet används för inlämningarna i kursen Testning. Redovisningen finns här:
+
+- [Inlämning 2 – Enhetstester, integrationstester och mockning](TESTNING-INL2.md)
+
 ## Description
 
 Save My Life is a personal organizing app built with React and TypeScript. Instead of a game backlog, this app helps me organize my daily life with categories like School, LIA, Career, Home, and Personal tasks. The app connects to an external REST API (Shelf API) to fetch, create, update, and delete tasks.
@@ -93,13 +99,31 @@ To improve maintainability and avoid duplicated UI code, the application include
 ### Installation
 
 1. Clone the repository from GitHub:
+
+   **App with tests (this repository):**
+
+   ```bash
+   git clone https://github.com/Medieinstitutet/fed25d-testning-inl-2-helena-gustafsson
+   ```
+
+   **Original app (without tests):**
+
    ```bash
    git clone https://github.com/Helena-Gustafsson/save-my-life
    ```
+
 2. Go into the project folder:
+
+   ```bash
+   cd fed25d-testning-inl-2-helena-gustafsson
+   ```
+
+   or, for the original app:
+
    ```bash
    cd save-my-life
    ```
+
 3. Install all dependencies:
    ```bash
    npm install
