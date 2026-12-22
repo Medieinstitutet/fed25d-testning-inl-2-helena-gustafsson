@@ -18,9 +18,10 @@ describe('Delete task', () => {
       cy.location('pathname', { timeout: 10000 }).should('eq', '/');
 
       // Verify via the API so the test can't pass just because the list hasn't loaded yet
-      cy.request('GET', 'https://shelf-api-mu.vercel.app/api/helena/items')
-        .its('body')
-        .should('not.deep.include', { id: task.id });
+      cy.request('GET', 'https://shelf-api-mu.vercel.app/api/helena/items').then(({ body }) => {
+        const ids = body.map((item: { id: string }) => item.id);
+        expect(ids).to.not.include(task.id);
+      });
       cy.contains(title).should('not.exist');
     });
   });
