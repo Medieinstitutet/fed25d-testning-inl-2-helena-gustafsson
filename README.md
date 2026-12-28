@@ -6,6 +6,7 @@
 
 Det här projektet används för inlämningarna i kursen Testning. Redovisningen finns här:
 
+- [Inlämning 1 – E2E-tester med Cypress](TESTNING-INL1.md)
 - [Inlämning 2 – Enhetstester, integrationstester och mockning](TESTNING-INL2.md)
 
 ## Description
