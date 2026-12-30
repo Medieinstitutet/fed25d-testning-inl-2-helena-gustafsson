@@ -1,0 +1,33 @@
+[
+  {
+    "id": "e2e-1",
+    "title": "[E2E] Mocka API:et med cy.intercept",
+    "category": "School",
+    "status": "In Progress",
+    "rating": 3,
+    "date": "2027-01-03",
+    "notes": "Skriva fyra E2E-tester som mockar API:et: success, serverfel, tomt svar och långsamt svar.",
+    "createdAt": "2026-12-21T10:00:00.000Z",
+    "updatedAt": "2026-12-21T10:00:00.000Z"
+  },
+  {
+    "id": "e2e-2",
+    "title": "[E2E] Köpa kattmat",
+    "category": "Cats",
+    "status": "Not Started",
+    "rating": 2,
+    "notes": "Torrfoder",
+    "createdAt": "2026-12-21T10:00:00.000Z",
+    "updatedAt": "2026-12-21T10:00:00.000Z"
+  },
+  {
+    "id": "e2e-3",
+    "title": "[E2E] Handla mat",
+    "category": "Family",
+    "status": "Completed",
+    "rating": 1,
+    "notes": "Se inköpslistan",
+    "createdAt": "2026-12-21T10:00:00.000Z",
+    "updatedAt": "2026-12-21T10:00:00.000Z"
+  }
+]
